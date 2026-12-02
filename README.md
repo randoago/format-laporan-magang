@@ -1,61 +1,49 @@
 # Format Laporan Magang
 
-Template laporan akhir mata kuliah **Magang** (2 SKS, semester 7, Kurikulum OBE 2025 Rev), Program Studi S1 Rekayasa Sistem Komputer, Fakultas Teknik, Universitas Muhammadiyah Buton. Berlaku untuk jalur reguler dan jalur MBKM.
+Template laporan akhir Magang Prodi S1 Rekayasa Sistem Komputer, Fakultas Teknik, Universitas Muhammadiyah Buton.
 
-Status: **draf**. Butir bertanda *(usulan)* belum ditetapkan dengan SK Prodi.
+## Isi
 
-## Unduh
-
-| Versi | Untuk | Berkas |
+| Folder | Berkas | Keterangan |
 |---|---|---|
-| **Word** | Diisi langsung oleh mahasiswa | [docx/format-laporan-magang.docx](https://github.com/randoago/format-laporan-magang/raw/main/docx/format-laporan-magang.docx) |
-| **PDF** | Contoh tampilan (11 halaman) | [pdf/format-laporan-magang.pdf](pdf/format-laporan-magang.pdf) |
-| LaTeX | Bagi yang menulis dengan LaTeX | [latex/](latex/) |
+| `docx/` | [format-laporan-magang.docx](https://github.com/randoago/format-laporan-magang/raw/main/docx/format-laporan-magang.docx) | Template Word, langsung diisi |
+| `pdf/` | [format-laporan-magang.pdf](pdf/format-laporan-magang.pdf) | Contoh tampilan template |
+| `latex/` | [format-laporan-magang.tex](latex/format-laporan-magang.tex), `logo/` | Template LaTeX |
+| `generator/` | [build_docx.js](generator/build_docx.js) | Pembuat ulang berkas Word |
 
-Bisa juga mengunduh semuanya sekaligus: tombol **Code → Download ZIP** di halaman repositori.
+Semua berkas dapat diunduh sekaligus lewat **Code → Download ZIP**.
 
-## Struktur folder
+## Cara menggunakan
 
-```text
-format-laporan-magang/
-├── docx/        template Word (.docx)
-├── pdf/         contoh tampilan (.pdf)
-├── latex/       template LaTeX (.tex) dan logo
-└── generator/   pembuat berkas Word (build_docx.js)
-```
+### Word
 
-## Sistematika laporan
+1. Unduh `docx/format-laporan-magang.docx`.
+2. Ganti semua teks dalam kurung siku `[...]` dengan data Anda. Gunakan Find and Replace (Ctrl+H) untuk isian yang berulang, seperti nama, NIM, dan nama mitra.
+3. Tulis isi tiap bab menggantikan teks petunjuk.
+4. Perbarui Daftar Isi: klik kanan pada daftar isi, pilih **Update Field**, lalu **Update entire table**. Bila Word menanyakan pembaruan *field* saat dibuka, pilih **Yes**.
+5. Simpan, lalu ekspor ke PDF bila diminta (File → Save As → PDF).
 
-Struktur dibuat ringkas, mengacu pada laporan magang FILKOM Universitas Brawijaya (laporan kegiatan individu: profil mitra, kegiatan, hasil, dan dokumentasi).
+### LaTeX
 
-| Bagian | Isi |
-|---|---|
-| Awal | Sampul, Lembar Pengesahan (dosen pembimbing, mentor industri, Kaprodi), Kata Pengantar, Daftar Isi |
-| Bab I Pendahuluan | Latar belakang, tujuan, manfaat |
-| Bab II Profil Mitra | Gambaran umum, unit penempatan |
-| Bab III Pelaksanaan Magang | Waktu dan tempat, ringkasan kegiatan per minggu, alat dan metode kerja |
-| Bab IV Hasil dan Pembahasan | Hasil kerja atau luaran nyata, kendala dan solusi, pengalaman yang diperoleh |
-| Bab V Penutup | Kesimpulan dan saran |
-| Akhir | Daftar pustaka; lampiran: logbook harian, penilaian mentor, surat keterangan selesai magang, dokumentasi |
+1. Buka `latex/format-laporan-magang.tex`.
+2. Ubah blok `ISIAN DATA` di awal berkas (judul, nama, NIM, mitra, pembimbing, dan lainnya); sampul dan lembar pengesahan terisi otomatis.
+3. Tulis isi tiap bab.
+4. Kompilasi dengan XeLaTeX (butuh font Times New Roman):
 
-Panjang isi yang disarankan *(usulan)*: 15 sampai 30 halaman, di luar lampiran. Format: A4, margin kiri 4 cm dan lainnya 3 cm, Times New Roman 12 pt, spasi 1,5.
+   ```
+   cd latex
+   latexmk -xelatex format-laporan-magang.tex
+   ```
 
-## Cara pakai
+   Di Overleaf: Menu → Compiler → **XeLaTeX**.
 
-**Word:** buka `docx/format-laporan-magang.docx`, ganti semua teks dalam kurung siku `[...]` (Find and Replace memudahkan untuk nama, NIM, dan mitra), lalu perbarui Daftar Isi (klik kanan, Update Field). Bila Word menanyakan pembaruan *field* saat dibuka, pilih Yes.
+### Membuat ulang berkas Word (untuk penyusun template)
 
-**LaTeX:** ubah blok `ISIAN DATA` di awal `latex/format-laporan-magang.tex`; semua halaman terisi otomatis. Kompilasi dengan XeLaTeX (butuh font Times New Roman):
-
-```
-cd latex
-latexmk -xelatex format-laporan-magang.tex
-```
-
-**Membuat ulang berkas Word** setelah mengubah `generator/build_docx.js`: pasang paket `docx` (npm) di folder mana saja, lalu
+Setelah mengubah `generator/build_docx.js`, pasang paket `docx` (npm) di folder mana saja, lalu:
 
 ```
 cd generator
-NODE_PATH=<folder>/node_modules node build_docx.js   # hasil: ../docx/format-laporan-magang.docx
+NODE_PATH=<folder>/node_modules node build_docx.js
 ```
 
-Isi `.tex` dan `build_docx.js` harus dijaga sama; bila salah satu diubah, ubah juga yang lain, lalu perbarui PDF di `pdf/`.
+Hasilnya menimpa `docx/format-laporan-magang.docx`. Jaga isi `.tex` dan `build_docx.js` tetap sama, lalu perbarui PDF di `pdf/`.
