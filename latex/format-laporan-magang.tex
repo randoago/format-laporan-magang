@@ -1,0 +1,266 @@
+% !TeX program = xelatex
+% Format Laporan Magang -- Prodi Rekayasa Sistem Komputer, UM Buton (Kurikulum OBE 2025 Rev; draf)
+% Struktur sederhana mengacu pada laporan magang FILKOM UB; ketentuan magang mengikuti panduan Magang Prodi RSK UM Buton.
+% Cara pakai: ubah isian pada blok "ISIAN DATA" (judul, nama, NIM, dst.); semua halaman terisi otomatis.
+% Kompilasi: latexmk -xelatex format-laporan-magang.tex
+\documentclass[12pt,a4paper]{report}
+\usepackage[left=4cm,top=3cm,right=3cm,bottom=3cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[indonesian]{babel}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{needspace}
+\tcbuselibrary{breakable}
+\usepackage[hidelinks]{hyperref}
+\definecolor{headtab}{RGB}{221,235,247}
+\tolerance=1500 \emergencystretch=2.5em \hyphenpenalty=3000 \exhyphenpenalty=3000
+\clubpenalty=10000 \widowpenalty=10000
+\setlist{itemsep=2pt,topsep=3pt,parsep=1pt}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\makeatletter
+\def\LT@makecaption#1#2#3{%
+  \LT@mcol\LT@cols c{\hbox to\z@{\hss\parbox[t]\LTcapwidth{%
+    \reset@font\normalsize
+    \sbox\@tempboxa{#1{#2: }#3}%
+    \ifdim\wd\@tempboxa>\hsize #1{#2: }#3\else \hbox to\hsize{\hfil\box\@tempboxa\hfil}\fi
+    \endgraf\vskip 2pt}\hss}}}
+\makeatother
+\setlength{\LTcapwidth}{\textwidth}
+\newcommand{\hdr}{\rowcolor{headtab}[\dimexpr\tabcolsep-\arrayrulewidth\relax][\dimexpr\tabcolsep-\arrayrulewidth\relax]}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\newcommand{\kotak}{$\square$}
+\newtcolorbox{penting}[1][]{colback=black!4,colframe=black!60,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,breakable,#1}
+%\newtcolorbox{petunjuk}[1][]{colback=yellow!12,colframe=black!45,boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,fonttitle=\bfseries\small,fontupper=\small\itshape,breakable,#1}
+
+\usepackage{tocloft}
+\onehalfspacing\setlength{\parindent}{1.0cm}\setlength{\parskip}{3pt plus 1pt}
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
+\renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}
+\renewcommand{\cfttoctitlefont}{\hfill\bfseries\fontsize{14}{18}\selectfont\MakeUppercase}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\bfseries\fontsize{14}{18}\selectfont\MakeUppercase}
+\renewcommand{\cftafterlottitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\bfseries\fontsize{14}{18}\selectfont\MakeUppercase}
+\renewcommand{\cftafterloftitle}{\hfill}
+\setlength{\cftbeforechapskip}{3pt plus 1pt}\renewcommand{\cftsecnumwidth}{2.2cm}\renewcommand{\cftsubsecnumwidth}{2.6cm}
+\renewcommand{\cfttabnumwidth}{2.2cm}\renewcommand{\cftfignumwidth}{2.2cm}
+\titleformat{\chapter}[display]{\normalfont\fontsize{14}{18}\selectfont\bfseries\centering}{BAB \thechapter}{4pt}{\MakeUppercase}
+\titleformat{name=\chapter,numberless}[block]{\normalfont\fontsize{14}{18}\selectfont\bfseries\centering}{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-20pt}{14pt}
+\titleformat{\section}{\normalfont\fontsize{12}{16}\selectfont\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\fontsize{12}{16}\selectfont\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt}{3pt}
+\renewcommand{\cftchappresnum}{BAB }
+\setlength{\cftchapnumwidth}{2.4cm}
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchappagefont}{\bfseries}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+
+% ============================ ISIAN DATA ============================
+\newcommand{\phJudul}{[Judul laporan]}
+\newcommand{\phNama}{[Nama mahasiswa]}
+\newcommand{\phNIM}{[NIM]}
+\newcommand{\phMitra}{[Nama mitra industri]}
+\newcommand{\phUnit}{[Unit/divisi penempatan]}
+\newcommand{\phPeriode}{[Tanggal mulai – tanggal selesai]}
+\newcommand{\phDospem}{[Nama dosen pembimbing, gelar]}
+\newcommand{\phNUPTK}{[NUPTK]}
+\newcommand{\phMentor}{[Nama mentor industri]}
+\newcommand{\phJabMentor}{[Jabatan mentor]}
+\newcommand{\phKaprodi}{[Nama Ketua Program Studi, gelar]}
+\newcommand{\phNUPTKKaprodi}{[NUPTK]}
+\newcommand{\phTahun}{[Tahun]}
+\newcommand{\phTanggal}{[tanggal bulan tahun]}
+% ====================================================================
+
+\begin{document}
+\begin{titlepage}
+\setlength{\parindent}{0pt}\centering
+\includegraphics[height=3.2cm]{logo/logo-umbuton.png}\par
+\vspace{0.6cm}
+{\fontsize{18}{23}\selectfont \bfseries LAPORAN MAGANG\par}
+\vspace{10pt}
+{\fontsize{16}{20}\selectfont \bfseries \phJudul\par}
+\vspace{26pt}
+{\fontsize{12}{15}\selectfont Disusun oleh:\par}
+\vspace{6pt}
+{\fontsize{14}{18}\selectfont \bfseries \phNama\par}
+\vspace{2pt}
+{\fontsize{12}{15}\selectfont \bfseries NIM. \phNIM\par}
+\vspace{14pt}
+{\fontsize{12}{15}\selectfont \phMitra\\ \phPeriode\par}
+\vfill
+{\fontsize{14}{18}\selectfont \bfseries PROGRAM STUDI S1 REKAYASA SISTEM KOMPUTER\\ FAKULTAS TEKNIK\\ UNIVERSITAS MUHAMMADIYAH BUTON\\ BAUBAU\\ \phTahun\par}
+\end{titlepage}
+
+\clearpage\pagenumbering{roman}
+
+\chapter*{Lembar Pengesahan}\addcontentsline{toc}{chapter}{Lembar Pengesahan}
+
+Laporan Magang dengan judul \textbf{\phJudul} yang disusun oleh:
+
+\noindent\begin{tabular}{@{}p{4.0cm}p{0.4cm}p{9.0cm}@{}}
+Nama & : & \phNama \\[5pt]
+NIM & : & \phNIM \\[5pt]
+Tempat magang & : & \phMitra \\[5pt]
+Periode & : & \phPeriode \\[5pt]
+\end{tabular}
+
+telah diperiksa dan disetujui sebagai laporan mata kuliah Magang (2 SKS) Program Studi S1 Rekayasa Sistem Komputer.
+
+\begin{flushright}Baubau, \phTanggal\end{flushright}
+
+\begin{center}\begin{tabular}{>{\centering\arraybackslash}p{6.60cm}>{\centering\arraybackslash}p{6.60cm}}
+Dosen Pembimbing & Mentor Industri \\
+\rule{0pt}{2.2cm} & \rule{0pt}{2.2cm} \\
+\textbf{\underline{\phDospem}} & \textbf{\underline{\phMentor}} \\
+NUPTK. \phNUPTK & \phJabMentor \\
+\end{tabular}\end{center}
+
+\begin{center}\begin{tabular}{>{\centering\arraybackslash}p{13.20cm}}
+Mengetahui,\\ Ketua Program Studi Rekayasa Sistem Komputer \\
+\rule{0pt}{2.2cm} \\
+\textbf{\underline{\phKaprodi}} \\
+NUPTK. \phNUPTKKaprodi \\
+\end{tabular}\end{center}
+
+\chapter*{Kata Pengantar}\addcontentsline{toc}{chapter}{Kata Pengantar}
+
+Puji syukur penulis panjatkan ke hadirat Allah SWT atas rahmat dan karunia-Nya sehingga laporan Magang ini dapat diselesaikan. [Lanjutkan dengan gambaran singkat kegiatan magang.]
+
+Penulis mengucapkan terima kasih kepada \phDospem{} selaku dosen pembimbing, \phMentor{} selaku mentor industri, \phMitra{} yang telah menerima penulis, serta Program Studi Rekayasa Sistem Komputer UM Buton.
+
+\begin{flushright}Baubau, \phTanggal\\[1.5cm] Penulis\end{flushright}
+
+\clearpage\tableofcontents
+
+\clearpage\pagenumbering{arabic}
+
+% ============================== BAB I ==============================
+\chapter{Pendahuluan}
+
+\section{Latar Belakang}
+[Alasan memilih tempat magang dan kaitan bidang kerja mitra dengan sistem komputer.]
+
+\section{Tujuan}
+[Tujuan magang, misalnya tugas atau keterampilan yang ingin dicapai.]
+
+\section{Manfaat}
+[Manfaat bagi mahasiswa, mitra, dan program studi.]
+
+% ============================== BAB II ==============================
+\chapter{Profil Mitra}
+
+\section{Gambaran Umum}
+[Nama, alamat, bidang usaha, sejarah singkat, serta visi dan misi mitra.]
+
+\section{Unit Penempatan}
+[Struktur organisasi singkat, posisi unit \phUnit, tugas unit, dan nama mentor industri.]
+
+% ============================== BAB III ==============================
+\chapter{Pelaksanaan Magang}
+
+\section{Waktu dan Tempat}
+[Tanggal mulai dan selesai, hari dan jam kerja, serta lokasi.]
+
+\section{Kegiatan Magang}
+[Ringkas kegiatan per minggu. Rincian harian ada pada logbook di Lampiran.]
+
+\begin{longtable}{|C{1.5cm}|L{7.6cm}|L{3.8cm}|}
+\caption{Ringkasan kegiatan magang}\\
+\hline \hdr \textbf{Minggu} & \textbf{Kegiatan} & \textbf{Hasil} \\ \hline \endfirsthead
+\hline \hdr \textbf{Minggu} & \textbf{Kegiatan} & \textbf{Hasil} \\ \hline \endhead
+1 &  &  \\[0.9cm] \hline
+2 &  &  \\[0.9cm] \hline
+3 &  &  \\[0.9cm] \hline
+4 &  &  \\[0.9cm] \hline
+\end{longtable}
+
+\section{Alat dan Metode Kerja}
+[Perangkat keras, perangkat lunak, dan cara kerja yang dipakai.]
+
+% ============================== BAB IV ==============================
+\chapter{Hasil dan Pembahasan}
+
+\section{Hasil Kerja}
+[Uraikan hasil kerja atau luaran nyata (rancangan, prototipe, program, SOP, atau dokumentasi sistem) beserta gambar atau tabel pendukung.]
+
+\section{Kendala dan Solusi}
+[Kendala selama magang dan cara mengatasinya.]
+
+\section{Pengalaman yang Diperoleh}
+[Ilmu, keterampilan, dan sikap kerja yang didapat, termasuk kerja tim dan etika kerja.]
+
+% ============================== BAB V ==============================
+\chapter{Penutup}
+
+\section{Kesimpulan}
+[Jawab tujuan pada Bab I.]
+
+\section{Saran}
+[Saran untuk mitra, program studi, dan mahasiswa berikutnya.]
+
+\chapter*{Daftar Pustaka}\addcontentsline{toc}{chapter}{Daftar Pustaka}
+
+\begin{enumerate}[leftmargin=1.2cm]
+\item[{[1]}] [Penulis, “Judul,” \textit{Nama sumber}, tahun.]
+\end{enumerate}
+
+% ============================== LAMPIRAN ==============================
+\chapter*{Lampiran}\addcontentsline{toc}{chapter}{Lampiran}
+\setcounter{table}{0}\renewcommand{\thetable}{L.\arabic{table}}
+
+\begin{enumerate}[leftmargin=1.2cm]
+\item Logbook harian yang diparaf mentor (format di bawah).
+\item Lembar penilaian mentor industri.
+\item Surat keterangan atau sertifikat selesai magang.
+\item Dokumentasi kegiatan (foto, dengan izin mitra).
+\end{enumerate}
+
+\begin{longtable}{|C{0.9cm}|C{2.0cm}|C{1.9cm}|L{6.1cm}|C{1.6cm}|}
+\caption{Logbook harian}\\
+\hline \hdr \textbf{No} & \textbf{Tanggal} & \textbf{Jam} & \textbf{Kegiatan} & \textbf{Paraf} \\ \hline \endfirsthead
+\hline \hdr \textbf{No} & \textbf{Tanggal} & \textbf{Jam} & \textbf{Kegiatan} & \textbf{Paraf} \\ \hline \endhead
+1 &  &  &  &  \\[0.9cm] \hline
+2 &  &  &  &  \\[0.9cm] \hline
+3 &  &  &  &  \\[0.9cm] \hline
+\end{longtable}
+
+\begin{longtable}{|L{7.6cm}|C{1.6cm}|C{3.4cm}|}
+\caption{Penilaian mentor industri (skor 0--100)}\\
+\hline \hdr \textbf{Kriteria} & \textbf{Bobot} & \textbf{Skor} \\ \hline \endfirsthead
+\hline \hdr \textbf{Kriteria} & \textbf{Bobot} & \textbf{Skor} \\ \hline \endhead
+Kerja sama dengan rekan kerja & 10\% &  \\ \hline
+Tanggung jawab & 10\% &  \\ \hline
+Pemahaman terhadap tugas & 5\% &  \\ \hline
+Kemampuan menyelesaikan tugas & 10\% &  \\ \hline
+Kedisiplinan & 5\% &  \\ \hline
+Sikap dan karakter & 5\% &  \\ \hline
+Perhatian terhadap keselamatan kerja & 5\% &  \\ \hline
+\textbf{Total (50\% nilai akhir)} & \textbf{50\%} &  \\ \hline
+\end{longtable}
+
+\begin{flushright}Mentor industri,\\[1.8cm] \textbf{\underline{\phMentor}}\end{flushright}
+
+\end{document}
